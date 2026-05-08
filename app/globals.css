@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+:root {
+  /* لوحة السلام: كريمي دافئ + ذهبي فاخر + بنّي عميق */
+  --background: #faf3df;
+  --foreground: #1a1610;
+
+  /* درجات الذهب — مستلهَمة من شعار السلام */
+  --salam-gold-50: #fdf6df;
+  --salam-gold-100: #f8e8b4;
+  --salam-gold-200: #f0d27d;
+  --salam-gold-300: #e3b34a;
+  --salam-gold-400: #c89a3d;
+  --salam-gold-500: #b8881e;
+  --salam-gold-600: #8b6314;
+  --salam-gold-700: #5e4309;
+  --salam-gold-800: #3a2a06;
+
+  /* درجات الخلفية — رقّ ذهبي */
+  --salam-parchment-soft: #fdf9ec;
+  --salam-parchment: #faf3df;
+  --salam-parchment-deep: #f3e3b6;
+
+  /* درجات النص الدافئة */
+  --salam-ink: #1a1610;
+  --salam-ink-soft: #2c2416;
+  --salam-ink-muted: #6b5c3d;
+  --salam-ink-faint: #9c8a66;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Tahoma, Arial, sans-serif;
+}
+
+@keyframes hajj-preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hajj-preview-animate {
+  animation: hajj-preview-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes home-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-home-enter {
+  animation: home-enter 0.58s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes salam-shimmer {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+    opacity: 1;
+  }
+}
+
+.salam-logo-float {
+  animation: salam-shimmer 6s ease-in-out infinite;
+}
+
+body {
+  color: var(--foreground);
+  font-family: Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* Arabic cursive joining: keep zero letter-spacing down the tree (Tailwind tracking, etc.). */
+html[dir="rtl"] {
+  letter-spacing: 0;
+  word-spacing: normal;
+}
+
+/* Avoid Tailwind `selection:` opacity utilities (may emit oklab / color-mix). */
+.selection-gold::selection {
+  background-color: rgba(184, 136, 30, 0.28);
+  color: var(--salam-ink);
+}
+
+/*
+ * طبقة زخرفية ذهبية ثابتة خلف كامل الصفحة — تُحاكي لمعان شعار السلام.
+ * مُثبَّتة وغير تفاعلية. لا تتدخّل في تصدير html2canvas لأن البطاقات
+ * تُلتقط من عقدها الخاصة (cardRef) لا من الـ body.
+ */
+.salam-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      60% 45% at 50% 0%,
+      rgba(240, 210, 125, 0.55) 0%,
+      rgba(240, 210, 125, 0.18) 38%,
+      rgba(240, 210, 125, 0) 70%
+    ),
+    radial-gradient(
+      45% 35% at 12% 22%,
+      rgba(227, 179, 74, 0.22) 0%,
+      rgba(227, 179, 74, 0) 70%
+    ),
+    radial-gradient(
+      45% 35% at 88% 78%,
+      rgba(184, 136, 30, 0.18) 0%,
+      rgba(184, 136, 30, 0) 70%
+    );
+}
+
+/* خط ذهبي رفيع زخرفي يفصل العنوان عن المحتوى */
+.salam-divider {
+  position: relative;
+  display: inline-block;
+  height: 1px;
+  width: 4.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(184, 136, 30, 0) 0%,
+    rgba(184, 136, 30, 0.8) 50%,
+    rgba(184, 136, 30, 0) 100%
+  );
+}
+
+.salam-divider::before,
+.salam-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(184, 136, 30, 0.85);
+  transform: translateY(-50%);
+}
+
+.salam-divider::before {
+  left: -7px;
+}
+
+.salam-divider::after {
+  right: -7px;
+}
+
+/*
+ * زر تنفيذ ذهبي مستوحى من تدرّج شعار السلام:
+ * فاتح في الأعلى → ذهبي وسط → عميق في القاع، مع لمعة داخلية أعلى الزر.
+ * يحافظ على شكله (radius/padding) من العنصر الذي يستعمله، ويُبدّل
+ * الخلفية والظل والنص فقط.
+ */
+.salam-cta-gold {
+  background-image: linear-gradient(
+    140deg,
+    #f0d27d 0%,
+    #c89a3d 52%,
+    #8b6314 100%
+  );
+  color: #3a2a06;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(94, 67, 9, 0.35),
+    0 12px 30px -8px rgba(139, 99, 20, 0.55);
+  transition:
+    background-image 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.salam-cta-gold:hover {
+  background-image: linear-gradient(
+    140deg,
+    #f8e8b4 0%,
+    #e3b34a 52%,
+    #b8881e 100%
+  );
+  color: #1a1610;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(94, 67, 9, 0.4),
+    0 16px 38px -10px rgba(139, 99, 20, 0.65);
+}
+
+.salam-cta-gold:active {
+  transform: scale(0.98);
+}
+
+.salam-cta-gold:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
